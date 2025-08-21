@@ -142,8 +142,8 @@ async def get_user_test(client: ao3.Client) -> None:
     log.info("--------------------------------------------------")
 
 
-async def get_search_test(client: ao3.Client) -> None:
-    log.info("----------SEARCH TESTING----------")
+async def get_work_search_test(client: ao3.Client) -> None:
+    log.info("----------WORK SEARCH TESTING----------")
 
     # Create work search parameters
     search_params = ao3.WorkSearchOptions(author="deniigiq")
@@ -176,12 +176,82 @@ async def get_search_test(client: ao3.Client) -> None:
     log.info("--------------------------------------------------")
 
 
+async def get_bookmark_search_test(client: ao3.Client) -> None:
+    log.info("----------BOOKMARK SEARCH TESTING----------")
+
+    # Create bookmark search parameters
+    search_params = ao3.BookmarkSearchSearchOptions(name="test")
+    with catchtime() as search_time:
+        search = await client.search_bookmarks(search_params)
+
+    log.info("Select: %r", search)
+    log.info("load time: %s", search_time.time)
+    log.info(
+        "1st page (%s):\n%s\n",
+        len(search.results),
+        "\n".join(f"{result!r}" for result in search.results),
+    )
+
+    search_params.page = 2
+    search = await client.search_bookmarks(search_params)
+    log.info(
+        "2nd page (%s):\n%s\n",
+        len(search.results),
+        "\n".join(f"{result!r}" for result in search.results),
+    )
+
+    # Test bookmark search generator
+    async for page_search in client.bookmark_search_pages(search_params, stop=5):
+        log.info(
+            "Page %s:\n%s\n",
+            page_search.search_options.page,
+            "\n".join(f"{tag!r}" for tag in page_search.results),
+        )
+    log.info("--------------------------------------------------")
+    
+    
+async def get_tag_search_test(client: ao3.Client) -> None:
+    log.info("----------TAG SEARCH TESTING----------")
+
+    # Create tag search parameters
+    search_params = ao3.TagSearchOptions(name="test")
+    with catchtime() as search_time:
+        search = await client.search_tags(search_params)
+
+    log.info("Select: %r", search)
+    log.info("load time: %s", search_time.time)
+    log.info(
+        "1st page (%s):\n%s\n",
+        len(search.results),
+        "\n".join(f"{result!r}" for result in search.results),
+    )
+
+    search_params.page = 2
+    search = await client.search_tags(search_params)
+    log.info(
+        "2nd page (%s):\n%s\n",
+        len(search.results),
+        "\n".join(f"{result!r}" for result in search.results),
+    )
+
+    # Test tag search generator
+    async for page_search in client.tag_search_pages(search_params, stop=5):
+        log.info(
+            "Page %s:\n%s\n",
+            page_search.search_options.page,
+            "\n".join(f"{tag!r}" for tag in page_search.results),
+        )
+    log.info("--------------------------------------------------")
+
+
 async def run_tests() -> None:
     async with ao3.Client() as client:
         await get_work_test(client)
         await get_series_test(client)
         await get_user_test(client)
-        await get_search_test(client)
+        await get_work_search_test(client)
+        await get_bookmark_search_test(client)
+        await get_tag_search_test(client)
 
     await asyncio.sleep(0.1)
 

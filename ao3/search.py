@@ -46,7 +46,7 @@ class TagInfo:
 
     Attributes
     ----------
-    type: :class:`str`
+    type_: :class:`str`
         The type of tag, e.g. "Character", "Relationship", "FreeForm", etc.
     name: :class:`str`
         The name of the tag.
@@ -56,7 +56,7 @@ class TagInfo:
         Whether the tag is canonical.
     """
 
-    type: str
+    type_: str
     name: str
     count: int
     canonical: bool = False
@@ -238,7 +238,7 @@ class BookmarkSearchOptions(SearchOptions):
         empty string.
     work_tags: Sequence[:class:`str`], optional
         What tags to filter by that are on the actual bookmarked work. By default an empty list.
-    type: Literal["Work", "Series", "External Work"] | None , optional
+    bookmarkable_type: Literal["Work", "Series", "External Work"] | None , optional
         What type of bookmarked work to filter by. By default None.
     language_id: :class:`Language` | None, optional
         What language to filter by. By default None.
@@ -264,7 +264,7 @@ class BookmarkSearchOptions(SearchOptions):
 
     any_field: str = ""
     work_tags: Sequence[str] = dataclasses.field(default_factory=list)
-    type: Literal["Work", "Series", "External Work"] | None = None
+    bookmarkable_type: Literal["Work", "Series", "External Work"] | None = None
     language_id: Language | None = None
     work_updated: str = ""
     any_bookmark_field: str = ""
@@ -288,28 +288,28 @@ class BookmarkSearchOptions(SearchOptions):
 
 @dataclasses.dataclass
 class TagSearchOptions(SearchOptions):
-    """A collection of options to use for searching people on AO3.
+    """A collection of options to use for searching tags on AO3.
 
     Attributes
     ----------
-    any_field: :class:`str`, optional
-        Searches all the fields associated with a person in the AO3 database. By default the empty string.
     names: :class:`str`, optional
-        What text in usernames to filter by. By default the empty string.
+        What text in tags to filter by. By default the empty string.
     fandoms: Sequence[:class:`str`], optional
         What fandoms to filter by, i.e. only pulling tags that are specific to these fandoms. By default an empty list.
-    type: Literal["Fandom", "Character", "Relationship", "Freeform"] | None, optional
+    tag_type: Literal["Fandom", "Character", "Relationship", "Freeform"] | None, optional
         What type of high-level tag to filter by. By default None.
     wranging_status: :class:`bool` | None, optional
         Whether to limit tags by a particular wrangling status. True is canonical, False is non-canonical, and None is
         all. By default None.
+    sort_column: Literal["name", "created_at"] | name, optional
+        What filter option to sort by. By default "name".
     sort_direction: Literal["asc", "desc"], optional
         What direction to sort by. By default "desc".
     """
 
     name: str = ""
     fandoms: Sequence[str] = dataclasses.field(default_factory=list)
-    type: Literal["Fandom", "Character", "Relationship", "Freeform"] | None = None
+    tag_type: Literal["Fandom", "Character", "Relationship", "Freeform"] | None = None
     wranging_status: bool | None = None
     sort_column: Literal["name", "created_at"] = "name"
     sort_direction: Literal["asc", "desc"] = "asc"

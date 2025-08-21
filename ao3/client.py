@@ -388,7 +388,7 @@ class Client:
             A search result object.
         """
 
-        text = await self._http.search_people(**options.to_dict())
+        text = await self._http.search_tags(**options.to_dict())
         element = html.fromstring(text)
         payload = {"_search_options": options}
         return TagSearch(self._http, payload=payload, element=element)

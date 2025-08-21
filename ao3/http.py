@@ -382,7 +382,7 @@ class HTTPClient:
         page: int = 1,
         any_field: str = "",
         work_tags: str = "",
-        type_: Literal["Work", "Series", "External Work"] | None = None,
+        bookmarkable_type: Literal["Work", "Series", "External Work"] | None = None,
         language_id: str = "",
         work_updated: str = "",
         any_bookmark_field: str = "",
@@ -399,7 +399,7 @@ class HTTPClient:
             "page": page,
             "bookmark_search[bookmarkable_query]": any_field,
             "bookmark_search[other_tag_names]": work_tags,
-            "bookmark_search[bookmarkable_type]": type_ if type_ is not None else "",
+            "bookmark_search[bookmarkable_type]": bookmarkable_type if bookmarkable_type is not None else "",
             "bookmark_search[language_id]": language_id,
             "bookmark_search[bookmarkable_date]": work_updated,
             "bookmark_search[bookmark_query]": any_bookmark_field,
@@ -415,19 +415,21 @@ class HTTPClient:
 
     def search_tags(
         self,
+        page: int = 1,
         name: str = "",
         fandoms: str = "",
-        type_: Literal["Fandom", "Character", "Relationship", "Freeform"] | None = None,
-        wranging_status: Literal["T", "F"] | None = None,
+        tag_type: Literal["Fandom", "Character", "Relationship", "Freeform"] | None = None,
+        is_canonical: Literal["T", "F"] | None = None,
         sort_column: Literal["name", "created_at"] = "name",
         sort_direction: Literal["asc", "desc"] = "asc",
     ) -> Coro[str]:
         route = Route("GET", "/tags/search")
         payload = {
+            "page": page,
             "tag_search[name]": name,
             "tag_search[fandoms]": fandoms,
-            "tag_search[type]": type_ if type_ is not None else "",
-            "tag_search[canonical]": wranging_status if wranging_status is not None else "",
+            "tag_search[type]": tag_type if tag_type is not None else "",
+            "tag_search[canonical]": is_canonical if is_canonical is not None else "",
             "tag_search[sort_column]": sort_column,
             "tag_search[sort_direction]": sort_direction,
         }
