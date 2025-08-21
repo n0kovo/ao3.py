@@ -180,7 +180,7 @@ async def get_bookmark_search_test(client: ao3.Client) -> None:
     log.info("----------BOOKMARK SEARCH TESTING----------")
 
     # Create bookmark search parameters
-    search_params = ao3.BookmarkSearchSearchOptions(name="test")
+    search_params = ao3.BookmarkSearchOptions(name="test")
     with catchtime() as search_time:
         search = await client.search_bookmarks(search_params)
 
